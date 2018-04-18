@@ -1,15 +1,17 @@
-* Tool usage
-    * [[Using the command line]]
-    * [[Using git]]
-    * [[Using the GCC compiler]]
-    * [[Using GNU Make]]
+* Getting started
 
-* Concepts
+* Core Concepts
     * [[ARM Cortex-M MCU]]
     * [[Memory Mapped IO]]
     * [[Bitwise operations]]
     * [[Semihosting]]
     * [[Sections of a program]]
+
+* Tool usage
+    * [[Using the command line]]
+    * [[Using git]]
+    * [[Using the GCC compiler]]
+    * [[Using GNU Make]]
 
 * [[libopencm3]]
 
