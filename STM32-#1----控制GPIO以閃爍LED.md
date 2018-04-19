@@ -20,7 +20,7 @@ LD2是接到MCU的**GPIO PA5**的腳位，這可以從[STM32 Nucleo-64 boards Us
 
 ### 2. 撰寫程式
 
-我們會利用[libopencm3](https://github.com/libopencm3/libopencm3)這套程式庫來協助我們。除了libopencm3，我們會需要兩個檔案:
+我們會利用[libopencm3](https://github.com/libopencm3/libopencm3)這套程式庫來協助我們。除了libopencm3，我們還需要兩個檔案:
 * `blink.c`: 主程式的C原始碼，裡面呼叫libopencm3提供的function協助我們控制GPIO
 * `Makefile`： 呼叫GNU Make配合libopencm3，編譯原始碼成為可以執行的檔案，以上傳到MCU上執行
 
