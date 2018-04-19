@@ -2,6 +2,8 @@
 
 GPIO是種可以藉由軟體控制 (software-controlled) 的數位訊號。常見於開發版邊緣, 以針腳 (Pin) 的形式呈現。這些針腳可已藉由電位高低的不同變化，向外界輸出訊號(output)，或從外界輸入訊號(input)。詳細可以參見[成大資工Wiki對於GPIO的介紹](http://wiki.csie.ncku.edu.tw/embedded/GPIO)。
 
+NUCLEO-F103RB開發板有許多GPIO已針腳的形式接出來，可以和外界訊對接，但有部份GPIO是直接和板子上的元件連接在一起，如藍色按鈕以及LED。
+
 #### 1. 了解NUCLEO-F103RB開發板上LED的電路連接配置
 
 首先，注意到開發板上有一使用者可以控制的綠色LED，在MCU的右上方，標示為**LD2**：
