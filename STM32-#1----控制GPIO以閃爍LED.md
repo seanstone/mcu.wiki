@@ -24,13 +24,13 @@ LD2是接到MCU的**GPIO PA5**的腳位，這可以從[STM32 Nucleo-64 boards Us
 * `blink.c`: 主程式的C原始碼，裡面呼叫libopencm3提供的function協助我們控制GPIO
 * `Makefile`： 呼叫GNU Make配合libopencm3，編譯原始碼成為可以執行的檔案，以上傳到MCU上執行
 
-建立這兩個檔案，並放在同個資料夾底下，此資料夾與libopencm3又處於同路徑，如
+建立這兩個檔案，並放在同個資料夾底下，此資料夾與libopencm3又處於同路徑，如：
 * `libopencm3`
 * `01-blink`
   * `blink.c`
   * `Makefile`
 
-其內容如下：
+其檔案內容如下：
 
 #### `blink.c`
 
