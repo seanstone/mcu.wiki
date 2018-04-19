@@ -1,0 +1,1 @@
+* [STM32 Nucleo-64 boards User manual (UM1724)](http://www.st.com/resource/en/user_manual/dm00105928.pdf)
