@@ -20,6 +20,8 @@
     * [[Instructions for MacOS]]
     * [[Instructions for Linux]]
 
+[[STM32F1-Nucleo開發板介紹]]
+
 * Examples
     * [STM32 #0 -- Blinky from ground up]
     * [[STM32 #1 -- 控制GPIO以閃爍LED]]
