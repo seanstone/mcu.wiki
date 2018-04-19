@@ -7,7 +7,7 @@ GPIO是種可以藉由軟體控制 (software-controlled) 的數位訊號。常�
 首先，注意到開發板上有一使用者可以控制的綠色LED，在MCU的右上方，標示為**LD2**：
 <img src="img/ld2.png" width="200">
 
-LD2是接到MCU的GPIO PA5的腳位，這可以從[STM32 Nucleo-64 boards User manual (UM1724)](http://www.st.com/resource/en/user_manual/dm00105928.pdf)得知。在文件的第23頁寫著:
+LD25正是接到MCU的**GPIO PA5**的腳位，這可以從[STM32 Nucleo-64 boards User manual (UM1724)](http://www.st.com/resource/en/user_manual/dm00105928.pdf)得知。在文件的第23頁寫著:
 > **User LD2**: the green LED is a user LED connected to Arduino signal D13 corresponding to
 > STM32 I/O PA5 (pin 21) or PB13 (pin 34) depending on the STM32 target. Refer to Table 11
 > to Table 23 when:
