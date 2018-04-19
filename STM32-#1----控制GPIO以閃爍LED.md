@@ -4,7 +4,7 @@ GPIO是種可以藉由軟體控制 (software-controlled) 的數位訊號。常�
 
 NUCLEO-F103RB開發板有許多GPIO已針腳的形式接出來，可以和外界訊對接，但有部份GPIO是直接和板子上的元件連接在一起，如藍色按鈕以及綠色LED。
 
-#### 1. 了解NUCLEO-F103RB開發板上LED的電路連接配置
+### 1. 了解NUCLEO-F103RB開發板上LED的電路連接配置
 
 首先，注意到開發板上有一使用者可以控制的綠色LED，在MCU的右上方，標示為**LD2**：
 <img src="img/ld2.png" width="200">
@@ -18,8 +18,10 @@ LD2是接到MCU的**GPIO PA5**的腳位，這可以從[STM32 Nucleo-64 boards Us
 
 又從P.39 Table 12.可得知對於NUCLEO-F103RB開發板，D13訊號實際是接到PA5，即**LD2是接到PA5**，因此可知要控制LD2開關，需要控制PA5的電位高低。
 
-#### 2. 讓LED閃爍吧!
+### 2. 撰寫程式
 
 我們會利用[libopencm3](https://github.com/libopencm3/libopencm3)這套程式庫來協助我們。我們會需要兩個檔案:
 * `blink.c`: 主程式的C原始碼，裡面呼叫libopencm3提供的function協助我們控制GPIO
 * `Makefile`： 呼叫GNU Make配合libopencm3，編譯原始碼成為可以執行的檔案，以上傳到MCU上執行
+
+### 3. 讓LED閃爍吧!
