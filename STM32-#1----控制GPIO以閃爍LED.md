@@ -16,4 +16,4 @@ LD2是接到MCU的**GPIO PA5**的腳位，這可以從[STM32 Nucleo-64 boards Us
 >  * the I/O is HIGH value, the LED is on
 >  * the I/O is LOW, the LED is off
 
-又從P.39 Table 12.可得知對於NUCLEO-F103RB開發板，D13訊號實際是接到PA5，因此可知要控制LD2開關，需要控制PA5的電位高低。
+又從P.39 Table 12.可得知對於NUCLEO-F103RB開發板，D13訊號實際是接到PA5，即**LD2是接到PA5**，因此可知要控制LD2開關，需要控制PA5的電位高低。
