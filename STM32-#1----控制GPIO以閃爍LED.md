@@ -24,4 +24,35 @@ LD2是接到MCU的**GPIO PA5**的腳位，這可以從[STM32 Nucleo-64 boards Us
 * `blink.c`: 主程式的C原始碼，裡面呼叫libopencm3提供的function協助我們控制GPIO
 * `Makefile`： 呼叫GNU Make配合libopencm3，編譯原始碼成為可以執行的檔案，以上傳到MCU上執行
 
+#### `blink.c`
+
+```C
+#include <libopencm3/stm32/gpio.h>
+
+int main (void)
+{
+    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_2_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, GPIO5);
+
+    while (1)
+    {
+        gpio_toggle(GPIOA, GPIO5);	  /* LED on/off */
+
+        for (int i = 0; i < 800000; i++)  /* Wait a bit. */
+            __asm__("nop");
+    }
+
+    return 0;
+}
+```
+
+#### Makefile
+```Makefile
+BINARY		:= blink
+DEVICE 		:= STM32F103C4T6
+OPENOCD_FILE 	:= board/st_nucleo_f103rb.cfg
+OPENCM3_DIR 	:= ../libopencm3
+OBJS		+= build/src/main.o
+include ../libopencm3.mk
+```
+
 ### 3. 讓LED閃爍吧!
