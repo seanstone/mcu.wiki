@@ -56,3 +56,9 @@ include ../libopencm3.mk
 ```
 
 ### 3. 讓LED閃爍吧!
+
+```shell
+$ make flash
+```
+
+嘗試調整閃爍頻率
