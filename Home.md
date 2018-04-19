@@ -25,8 +25,8 @@
 * Examples
     * [STM32 #0 -- Blinky from ground up]
     * [[STM32 #1 -- 控制GPIO以閃爍LED]]
-    * [STM32 #2 -- Semihosting printf]
-    * [STM32 #3 -- UART]
+    * [[STM32 #2 -- 用Semihosting方式輸出訊息]]
+    * [[STM32 #3 -- 用UART方式輸出訊息]]
     * [STM32 #4 -- SPI]
     * [STM32 #5 -- ADC]
     * [STM32 #6 -- Interrputs]
