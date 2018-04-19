@@ -22,7 +22,7 @@
 
 * Examples
     * [STM32 #0 -- Blinky from ground up]
-    * [STM32 #1 -- Blinky using libopencm3](https://hackmd.io/mEjoPKjtTECz5ZXDiREqww)
+    * [[STM32 #1 -- 控制GPIO以閃爍LED]]
     * [STM32 #2 -- Semihosting printf]
     * [STM32 #3 -- UART]
     * [STM32 #4 -- SPI]
