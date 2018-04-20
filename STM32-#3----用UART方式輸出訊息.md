@@ -6,7 +6,14 @@ UART是以一定時脈的串行高低電位，8位元為一組，加上可能的
 
 更多詳細資訊可見[成大資工Wiki -- UART](http://wiki.csie.ncku.edu.tw/embedded/USART)
 
-### 1. 了解NUCLEO-F103RB開發板上LED的電路連接配置
+### 1. 了解NUCLEO-F103RB開發板上UART的電路連接配置
+
+開發板上ST-Link Debugger的USB to UART是接到MCU的**GPIO PA2**的腳位，即USART2的TX(輸出)。這可以從[STM32 Nucleo-64 boards User manual (UM1724)](http://www.st.com/resource/en/user_manual/dm00105823.pdf)得知。在文件的第25頁寫著:
+> **USART communication**
+> The USART2 interface available on PA2 and PA3 of the STM32 microcontroller can be
+> connected to ST-LINK MCU, ST morpho connector or to Arduino connector.
+
+又從p.38 Table.12 可得知其中PA2為USART TX(輸出)，PA3為USART RX(輸入)。
 
 ### 2. 撰寫程式
 
