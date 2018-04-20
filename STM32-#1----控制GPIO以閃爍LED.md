@@ -57,7 +57,11 @@ int main (void)
 }
 ```
 
-程式做的是:
+寫成此程式主要需參考：
+  * [**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf)
+  * [**libopencm3 API Documentation**](http://libopencm3.org/docs/latest/html/)
+
+此程式所做的依序是:
   * 令RCC(Reset & Clock Control)開啟GPIOA的Clock。
   * 設定GPIO PA5的模式為Push-pull輸出。
   * 用一迴圈以定時間間隔輸出高低電位，閃爍LED。
