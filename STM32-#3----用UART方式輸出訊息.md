@@ -91,6 +91,17 @@ int _write(int file, char *ptr, int len)
   4. printf("Hello world!\r\n");
       printf會呼叫_write這個函數輸出字元，_write再呼叫`usart_send_blocking`從USART2輸出。
 
+#### `Makefile`
+```Makefile
+BINARY		:= usart
+DEVICE 		:= STM32F103C4T6
+OPENOCD_FILE 	:= board/st_nucleo_f103rb.cfg
+OPENCM3_DIR 	:= ../libopencm3
+OBJS	        += build/usart.o
+include ../libopencm3.mk
+```
+Makefile設定我們的程式名稱，程式目標檔案，和目標的開發板型號，並引入libopencm3的Makefile自動化程式的編譯。
+
 ### 3. 顯示"Hello world!"
 
 在Makefile路徑處開啟命令列，並執行
@@ -102,3 +113,5 @@ $ make
 $ make flash
 ```
 就可以上傳程式到MCU。
+
+開啟Serial port檢視程式，即可以看到"Hello world!"
