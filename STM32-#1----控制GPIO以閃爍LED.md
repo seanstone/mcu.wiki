@@ -57,7 +57,7 @@ int main (void)
 }
 ```
 
-#### Makefile
+#### `Makefile`
 ```Makefile
 BINARY		:= blink
 DEVICE 		:= STM32F103C4T6
