@@ -35,10 +35,14 @@ LD2是接到MCU的**GPIO PA5**的腳位，這可以從[STM32 Nucleo-64 boards Us
 #### `blink.c`
 
 ```C
+#include <libopencm3/stm32/rcc.h>
 #include <libopencm3/stm32/gpio.h>
 
 int main (void)
 {
+    /* Enable GPIOA clock. */
+    rcc_periph_clock_enable(RCC_GPIOA);
+
     gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_2_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, GPIO5);
 
     while (1)
