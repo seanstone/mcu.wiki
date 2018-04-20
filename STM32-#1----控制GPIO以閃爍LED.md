@@ -57,6 +57,11 @@ int main (void)
 }
 ```
 
+程式做的是:
+  * 令RCC(Reset & Clock Control)開啟GPIOA的Clock。
+  * 設定GPIO PA5的模式為Push-pull輸出。
+  * 用一迴圈以定時間間隔輸出高低電位，閃爍LED。
+
 #### `Makefile`
 ```Makefile
 BINARY		:= blink
