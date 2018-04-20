@@ -6,7 +6,9 @@ UART是以一定時脈的串行高低電位，8位元為一組，加上可能的
 
 更多詳細資訊可見[成大資工Wiki -- UART](http://wiki.csie.ncku.edu.tw/embedded/USART)
 
-#### 撰寫程式
+### 1. 了解NUCLEO-F103RB開發板上LED的電路連接配置
+
+### 2. 撰寫程式
 
 建立兩個檔案，並放在同個資料夾底下，此資料夾與libopencm3又處於同路徑，如：
 * `libopencm3`
@@ -82,4 +84,4 @@ int _write(int file, char *ptr, int len)
   4. printf("Hello world!\r\n");
       printf會呼叫_write這個函數輸出字元，_write再呼叫`usart_send_blocking`從USART2輸出。
 
-#### 顯示"Hello world!"
+### 3. 顯示"Hello world!"
