@@ -84,7 +84,7 @@ OPENCM3_DIR 	:= ../libopencm3
 OBJS	        += build/blink.o
 include ../libopencm3.mk
 ```
-Makefile設定我們程式名稱，程式檔案，和目標的開發板型號，並引入libopencm3的Makefile自動化程式的編譯。
+Makefile設定我們的程式名稱，程式目標檔案，和目標的開發板型號，並引入libopencm3的Makefile自動化程式的編譯。
 
 ### 3. 讓LED閃爍吧!
 
