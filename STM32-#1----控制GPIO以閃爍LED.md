@@ -62,9 +62,18 @@ int main (void)
   * [**libopencm3 API Documentation**](http://libopencm3.org/docs/latest/html/)
 
 此程式所做的依序是:
-  * 令RCC(Reset & Clock Control)開啟GPIOA的Clock。
-  * 設定GPIO PA5的模式為Push-pull輸出。
-  * 用一迴圈以定時間間隔輸出高低電位，閃爍LED。
+  1. 令RCC(Reset & Clock Control)開啟GPIOA的Clock。
+     **RCC**是STM32 MCU中控制週邊功能開關以及時脈的模組。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf)第7章)
+     ```
+     rcc_periph_clock_enable(RCC_GPIOA);
+     ```
+
+  2. 設定GPIO PA5的模式為Push-pull輸出，最高速度2MHz。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf)p.170)
+     ```
+     gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_2_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, GPIO5);
+     ```
+
+  3. 用一無線迴圈以定時間間隔輸出高低電位，閃爍LED。
 
 #### `Makefile`
 ```Makefile
@@ -75,10 +84,15 @@ OPENCM3_DIR 	:= ../libopencm3
 OBJS	        += build/blink.o
 include ../libopencm3.mk
 ```
+Makefile設定我們程式名稱，程式檔案，和目標的開發板型號，並引入libopencm3的Makefile自動化程式的編譯。
 
 ### 3. 讓LED閃爍吧!
 
 在Makefile路徑處開啟命令列，並執行
+```shell
+$ make
+```
+以編譯程式，
 ```shell
 $ make flash
 ```
