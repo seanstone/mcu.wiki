@@ -63,12 +63,12 @@ int main (void)
 
 此程式所做的依序是:
   1. 令RCC(Reset & Clock Control)開啟GPIOA的Clock。
-     **RCC**是STM32 MCU中控制週邊功能開關以及時脈的模組。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf)第7章)
+     **RCC**是STM32 MCU中控制週邊功能開關以及時脈的模組。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) 第7章)
      ```
      rcc_periph_clock_enable(RCC_GPIOA);
      ```
 
-  2. 設定GPIO PA5的模式為Push-pull輸出，最高速度2MHz。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf)p.170)
+  2. 設定GPIO PA5的模式為Push-pull輸出，最高速度2MHz。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) p.170)
      ```
      gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_2_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, GPIO5);
      ```
