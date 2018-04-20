@@ -114,4 +114,5 @@ $ make flash
 ```
 就可以上傳程式到MCU。
 
-開啟Serial port檢視程式，即可以看到"Hello world!"
+開啟Serial port檢視程式，(在Windows上 可使用 [python-serial-monitor](https://github.com/adamwtow/python-serial-monitor))
+即可以看到"Hello world!"
