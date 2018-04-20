@@ -8,5 +8,48 @@ UART是以一定時脈的串行高低電位，8位元為一組，加上可能的
 
 #### 撰寫程式
 
+建立兩個檔案，並放在同個資料夾底下，此資料夾與libopencm3又處於同路徑，如：
+* `libopencm3`
+* `02-usart`
+  * `usart.c`
+  * `Makefile`
+
+其檔案內容如下：
+
+#### `usart.c`
+
+```C
+#include <libopencm3/stm32/rcc.h>
+#include <libopencm3/stm32/gpio.h>
+#include <libopencm3/stm32/usart.h>
+
+int main (void)
+{
+    /* Enable peripheral clocks. */
+    rcc_periph_clock_enable(RCC_GPIOA);
+    rcc_periph_clock_enable(RCC_USART2);
+
+    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_2_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, GPIO2);
+
+    while (1)
+    {
+    }
+
+    return 0;
+}
+```
+
+寫成此程式主要需參考：
+  * [**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf)
+  * [**libopencm3 API Documentation**](http://libopencm3.org/docs/latest/html/)
+
+此程式所做的依序是:
+  1. 令RCC(Reset & Clock Control)開啟GPIOA以及USART2的Clock。
+
+  2. 設定GPIO PA5的模式為Push-pull輸出，最高速度2MHz。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) p.170)
+     ```
+     gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_2_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, GPIO5);
+     ```
+
 #### 顯示"Hello world!"
 pyserial 看 COM port
