@@ -22,6 +22,8 @@ UART是以一定時脈的串行高低電位，8位元為一組，加上可能的
 #include <libopencm3/stm32/rcc.h>
 #include <libopencm3/stm32/gpio.h>
 #include <libopencm3/stm32/usart.h>
+#include <stdio.h>
+#include <errno.h>
 
 int main (void)
 {
@@ -29,13 +31,39 @@ int main (void)
     rcc_periph_clock_enable(RCC_GPIOA);
     rcc_periph_clock_enable(RCC_USART2);
 
-    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_2_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, GPIO2);
+    /* Setup GPIO pin 2 on GPIO port A for transmit. */
+    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ, GPIO_CNF_OUTPUT_ALTFN_PUSHPULL, GPIO2);
+
+    /* Setup UART parameters. */
+    usart_set_baudrate(USART1, 9600);
+    usart_set_databits(USART1, 8);
+    usart_set_parity(USART1, USART_PARITY_NONE);
+    usart_set_stopbits(USART1, USART_STOPBITS_1);
+    usart_set_flow_control(USART1, USART_FLOWCONTROL_NONE);
+    usart_set_mode(USART1, USART_MODE_TX);
+
+    /* Finally enable the USART. */
+    usart_enable(USART1);
+
+    printf("Hello World!");
 
     while (1)
     {
     }
 
     return 0;
+}
+
+int _write(int file, char *ptr, int len)
+{
+    if (file == 1)
+    {
+        int i;
+	for (i = 0; i < len; i++) usart_send_blocking(USART2, ptr[i]);
+	return i;
+    }
+    errno = EIO;
+    return -1;
 }
 ```
 
@@ -46,10 +74,15 @@ int main (void)
 此程式所做的依序是:
   1. 令RCC(Reset & Clock Control)開啟GPIOA以及USART2的Clock。
 
-  2. 設定GPIO PA5的模式為Push-pull輸出，最高速度2MHz。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) p.170)
+  2. 設定GPIO PA2的模式為Alternate function Push-pull輸出，最高速度10MHz。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) p.170)
      ```
-     gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_2_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, GPIO5);
+     gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ, GPIO_CNF_OUTPUT_ALTFN_PUSHPULL, GPIO2);
      ```
+
+  3. 設定USART2模式為9600 8N1。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) 第27章)
+
+  4. printf("Hello world!\r\n");
+      printf會呼叫_write這個函數輸出字元，_write再呼叫`usart_send_blocking`從USART2輸出。
 
 #### 顯示"Hello world!"
 pyserial 看 COM port
