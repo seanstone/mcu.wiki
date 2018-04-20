@@ -92,3 +92,13 @@ int _write(int file, char *ptr, int len)
       printf會呼叫_write這個函數輸出字元，_write再呼叫`usart_send_blocking`從USART2輸出。
 
 ### 3. 顯示"Hello world!"
+
+在Makefile路徑處開啟命令列，並執行
+```shell
+$ make
+```
+以編譯程式，
+```shell
+$ make flash
+```
+就可以上傳程式到MCU。
