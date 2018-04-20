@@ -32,18 +32,19 @@ int main (void)
     rcc_periph_clock_enable(RCC_USART2);
 
     /* Setup GPIO pin 2 on GPIO port A for transmit. */
-    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ, GPIO_CNF_OUTPUT_ALTFN_PUSHPULL, GPIO2);
+    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ, 
+                       GPIO_CNF_OUTPUT_ALTFN_PUSHPULL, GPIO2);
 
     /* Setup UART parameters. */
-    usart_set_baudrate(USART1, 9600);
-    usart_set_databits(USART1, 8);
-    usart_set_parity(USART1, USART_PARITY_NONE);
-    usart_set_stopbits(USART1, USART_STOPBITS_1);
-    usart_set_flow_control(USART1, USART_FLOWCONTROL_NONE);
-    usart_set_mode(USART1, USART_MODE_TX);
+    usart_set_baudrate(USART2, 9600);
+    usart_set_databits(USART2, 8);
+    usart_set_parity(USART2, USART_PARITY_NONE);
+    usart_set_stopbits(USART2, USART_STOPBITS_1);
+    usart_set_flow_control(USART2, USART_FLOWCONTROL_NONE);
+    usart_set_mode(USART2, USART_MODE_TX);
 
     /* Finally enable the USART. */
-    usart_enable(USART1);
+    usart_enable(USART2);
 
     printf("Hello World!");
 
@@ -75,14 +76,10 @@ int _write(int file, char *ptr, int len)
   1. 令RCC(Reset & Clock Control)開啟GPIOA以及USART2的Clock。
 
   2. 設定GPIO PA2的模式為Alternate function Push-pull輸出，最高速度10MHz。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) p.170)
-     ```
-     gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ, GPIO_CNF_OUTPUT_ALTFN_PUSHPULL, GPIO2);
-     ```
 
-  3. 設定USART2模式為9600 8N1。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) 第27章)
+  3. 設定USART2模式為9600 8N1，TX，並開啟功能。(參考[**STM32F103xx Reference Manual**](http://www.st.com/resource/en/reference_manual/cd00171190.pdf) 第27章)
 
   4. printf("Hello world!\r\n");
       printf會呼叫_write這個函數輸出字元，_write再呼叫`usart_send_blocking`從USART2輸出。
 
 #### 顯示"Hello world!"
-pyserial 看 COM port
