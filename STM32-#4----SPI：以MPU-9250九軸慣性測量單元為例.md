@@ -7,8 +7,6 @@ MPU-9250是一**九軸[慣性測量單元](https://zh.wikipedia.org/wiki/%E6%83%
 * [MPU-9250 Product Specification](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf)
 * [MPU-9250 Register Map and Descriptions](https://cdn.sparkfun.com/assets/learn_tutorials/5/5/0/MPU-9250-Register-Map.pdf)
 
-![](http://666kb.com/i/cyfnl9cezh8k0buaz.gif)
-
 ### SPI
 
 SPI是一種4線同步序列資料協定。一端為一”主控裝置(Master)”,另一端為一或多個 ”從屬裝置(Slave)”。
@@ -31,6 +29,17 @@ SPI的四個訊號為:
 ![](http://wiki.csie.ncku.edu.tw/embedded/SPI/SPI%20Dota%20clock%20timing%20diagram.png)
 
 ### 訊號連接
+
+#### STM32F103-Nucleo Pinouts
+
+![](http://666kb.com/i/cyfnl9cezh8k0buaz.gif)
+
+參考上圖可知:
+
+* CS: PA4
+* SCK: PA5
+* MISO: PA6
+* MOSI: PA7
 
 #### GY-91 Pinouts
 * VIN: Voltage Supply Pin
