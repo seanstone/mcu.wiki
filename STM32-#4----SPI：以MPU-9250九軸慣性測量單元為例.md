@@ -28,9 +28,7 @@ SPI的四個訊號為:
 * **SCK**: 由master提供clock輸出給slave當成通訊clock
 * **NSS**: Slave select. 該腳可以被master當作要和哪個slave做溝通
 
-### MPU-9250
-
-Pinouts
+### GY-91 Pinouts
 * VIN: Voltage Supply Pin
 * 3V3: 3.3v Regulator output
 * GND: Ground
@@ -40,7 +38,7 @@ Pinouts
 * NCS: Chip Select for SPI mode only for MPU-9250
 * CSB: Chip Select for BMP280
 
-連接:
+#### STM32F103-Nucleo -- GY-91連接:
 
 | STM32F103-Nucleo  | GY-91 |
 | ------------- | ------------- |
