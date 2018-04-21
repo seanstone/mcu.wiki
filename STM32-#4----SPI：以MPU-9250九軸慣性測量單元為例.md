@@ -21,6 +21,13 @@ SPI是一種4線同步序列資料協定。一端為一”主控裝置(Master)�
 
 ![](http://wiki.csie.ncku.edu.tw/three_slaves.png)
 
+SPI的四個訊號為:
+
+* **MISO**: Master In, Slave Out。Master透過此腳接收從slave傳來的資料。
+* **MOSI**: Master Out, Slave In。Master透過此腳接傳送資料給slave。
+* **SCK**: 由master提供clock輸出給slave當成通訊clock
+* **NSS**: Slave select. 該腳可以被master當作要和哪個slave做溝通
+
 ### MPU-9250
 
 Pinouts
