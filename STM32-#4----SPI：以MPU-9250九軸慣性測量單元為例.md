@@ -24,7 +24,19 @@ SPI的四個訊號為:
 * **MISO**: Master In, Slave Out。Master透過此腳接收從slave傳來的資料。
 * **MOSI**: Master Out, Slave In。Master透過此腳接傳送資料給slave。
 * **SCK**: 由master提供clock輸出給slave當成通訊clock
-* **NSS**: Slave select. 該腳可以被master當作要和哪個slave做溝通
+* **SS**: Slave select，又稱Chip Select(CS). 該腳可以被master當作要和哪個slave做溝通
+
+SPI的通訊是由master主控。當master要與某一slave溝通的時候，會將與此slave連接的CS拉為低電位。在傳輸過程中CS保持低電位，直到此次傳輸完成。傳輸過程中，master打出SCK clock訊號，並同步打出MOSI輸出資料，以及同步從MISO接收資料。
+
+SPI的傳輸有CPOL和CPHA兩設定參數控制取值的時間關係，總共有4種組合：
+
+* CPOL(clock polarity) 決定閒置時 clock 的電位。
+  * CPOL = 0 表閒置時為低電位。
+  * CPOL = 1 表閒置時為高電位。
+
+* CPHA(clock phase) 決定在 clock 的哪個 edge 取值。
+  * CPHA = 0 表示在第一個 edge (Rising,when CPOL=0.Falling,when CPOL=1.)取值。
+  * CPHA = 1 表示在第二個 edge (Falling,when CPOL=1.Rising,when CPOL=0.)取值。
 
 ![](http://wiki.csie.ncku.edu.tw/embedded/SPI/SPI%20Dota%20clock%20timing%20diagram.png)
 
