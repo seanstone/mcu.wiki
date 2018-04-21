@@ -73,3 +73,11 @@ SPI的傳輸有CPOL和CPHA兩設定參數控制取值的時間關係，總共有
 | PA6 (SPI1 MISO) | SDA  |
 | PA7 (SPI1 MOSI) | SDO/SAO |
 | PA4 (SPI1 SS) | NCS  |
+
+## 程式
+
+### 程式結構
+
+* main.c: 主程式
+* uart-printf.h/.c: 提供printf至USART的功能
+* mpu9250.h/.c： 透過SPI讀寫MPU9250
