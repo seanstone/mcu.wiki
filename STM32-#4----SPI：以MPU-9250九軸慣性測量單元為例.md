@@ -2,12 +2,18 @@ MPU-9250是一**九軸[慣性測量單元](https://zh.wikipedia.org/wiki/%E6%83%
 
 在這個練習中，我們使用GY-91這個模組，裡面包含MPU-9250九軸IMU以及BMP-280氣壓計，以STM32 MCU讀取其量測資料，並透過UART顯示在終端機上。MPU-9250設計上對外的通訊介面有I2C和SPI兩種，我們先使用SPI為例。要能正確讀取MPU-9250資料，需了解STM32 SPI介面的使用方式，以及MPU-9250的詳細使用方式，首先收集需要的技術文件如下:
 
-## 資料收集
+### 資料收集
 * [STM32F103 Reference Manual](www.st.com/resource/en/reference_manual/cd00171190.pdf)
 * [MPU-9250 Product Specification](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf)
 * [MPU-9250 Register Map and Descriptions](https://cdn.sparkfun.com/assets/learn_tutorials/5/5/0/MPU-9250-Register-Map.pdf)
 
 ![](http://666kb.com/i/cyfnl9cezh8k0buaz.gif)
+
+### SPI
+
+SPI是一種4線同步序列資料協定。一端為一”主控裝置(Master)”,另一端為一或多個 ”從屬裝置(Slave)”，如下圖:
+![](http://wiki.csie.ncku.edu.tw/single_slave.png)
+![](http://wiki.csie.ncku.edu.tw/three_slaves.png)
 
 ### MPU-9250
 
