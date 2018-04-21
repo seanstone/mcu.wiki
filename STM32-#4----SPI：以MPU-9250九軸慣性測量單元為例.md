@@ -4,7 +4,6 @@ MPU-9250是一**九軸[慣性測量單元](https://zh.wikipedia.org/wiki/%E6%83%
 
 * [MPU-9250 Product Specification](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf)
 * [MPU-9250 Register Map and Descriptions](https://cdn.sparkfun.com/assets/learn_tutorials/5/5/0/MPU-9250-Register-Map.pdf)
-* [BMP280 Datasheet](https://ae-bst.resource.bosch.com/media/_tech/media/datasheets/BST-BMP280-DS001-19.pdf)
 
 ###
 
