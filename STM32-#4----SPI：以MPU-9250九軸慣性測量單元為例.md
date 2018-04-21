@@ -1,4 +1,6 @@
-MPU-9250是一**九軸[慣性測量單元](https://zh.wikipedia.org/wiki/%E6%83%AF%E6%80%A7%E6%B5%8B%E9%87%8F%E5%8D%95%E5%85%83)**([IMU, Inertial Measurement Unit](https://en.wikipedia.org/wiki/Inertial_measurement_unit))模組。九軸指的是**三軸的陀螺儀，三個方向的加速度計，和三個方向的磁力計**，來測量物體在三維空間中的角速度，加速度，以及磁場，並以此解算出物體的姿態。
+MPU-9250是一**九軸[慣性測量單元](https://zh.wikipedia.org/wiki/%E6%83%AF%E6%80%A7%E6%B5%8B%E9%87%8F%E5%8D%95%E5%85%83)**([IMU, Inertial Measurement Unit](https://en.wikipedia.org/wiki/Inertial_measurement_unit))IC。九軸指的是**三軸的陀螺儀，三個方向的加速度計，和三個方向的磁力計**，來測量物體在三維空間中的角速度，加速度，以及磁場，並以此解算出物體的姿態。
+
+在這個練習中，我們使用GY-91這個模組，裡面包含MPU-9250九軸IMU以及BMP-280氣壓計，以STM32 MCU讀取其量測資料，並透過UART顯示在終端機上。MPU-9250設計上對外的通訊介面有I2C和SPI兩種，我們先使用SPI為例。要能正確讀取MPU-9250資料，需了解STM32 SPI介面的使用方式，以及MPU-9250的詳細使用方式，首先收集需要的技術文件如下:
 
 ## 資料收集
 
