@@ -28,7 +28,11 @@ SPI的四個訊號為:
 * **SCK**: 由master提供clock輸出給slave當成通訊clock
 * **NSS**: Slave select. 該腳可以被master當作要和哪個slave做溝通
 
-### GY-91 Pinouts
+![](http://wiki.csie.ncku.edu.tw/embedded/SPI/SPI%20Dota%20clock%20timing%20diagram.png)
+
+### 訊號連接
+
+#### GY-91 Pinouts
 * VIN: Voltage Supply Pin
 * 3V3: 3.3v Regulator output
 * GND: Ground
