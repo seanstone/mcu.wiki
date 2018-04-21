@@ -33,6 +33,7 @@ UART是以一定時脈的串行高低電位，8位元為一組，加上可能的
 #include <libopencm3/stm32/usart.h>
 #include <stdio.h>
 #include <errno.h>
+int _write(int file, char *ptr, int len);
 
 int main (void)
 {
@@ -41,7 +42,7 @@ int main (void)
     rcc_periph_clock_enable(RCC_USART2);
 
     /* Setup GPIO pin 2 on GPIO port A for transmit. */
-    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ, 
+    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ,
                        GPIO_CNF_OUTPUT_ALTFN_PUSHPULL, GPIO2);
 
     /* Setup UART parameters. */
@@ -55,7 +56,7 @@ int main (void)
     /* Finally enable the USART. */
     usart_enable(USART2);
 
-    printf("Hello World!");
+    printf("Hello World!\r\n");
 
     while (1)
     {
