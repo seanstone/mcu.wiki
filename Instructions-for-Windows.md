@@ -1,7 +1,3 @@
-# ARM Cortex-M Environment Setup -- Windows
-
-[TOC]
-
 ## GNU ARM Toolchain
 
 Download & Install [GNU ARM Toolchain](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads)
