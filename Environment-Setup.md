@@ -1,5 +1,3 @@
-# ARM Cortex-M Environment Setup
-
 We'll be installing 
 
 * **GNU ARM Toolchain**: *for compiling programs*
@@ -12,7 +10,6 @@ We'll be installing
     * Sublime Text
     * Visual Studio Code
     * Notepad++
-
 * **libopencm3**
     * **Python 2.7**
     * Add python to path
