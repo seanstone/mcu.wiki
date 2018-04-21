@@ -14,9 +14,11 @@ MPU-9250是一**九軸[慣性測量單元](https://zh.wikipedia.org/wiki/%E6%83%
 SPI是一種4線同步序列資料協定。一端為一”主控裝置(Master)”,另一端為一或多個 ”從屬裝置(Slave)”。
 
 1 Master 對 1 Slave：
+
 ![](http://wiki.csie.ncku.edu.tw/single_slave.png)
 
 1 Master 對 3 Slave：
+
 ![](http://wiki.csie.ncku.edu.tw/three_slaves.png)
 
 ### MPU-9250
