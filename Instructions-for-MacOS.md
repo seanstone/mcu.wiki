@@ -1,5 +1,3 @@
-# ARM Cortex-M Environment Setup -- MacOS
-
 1. Install **Xcode**
 
 2. Install **ARM GCC**,
