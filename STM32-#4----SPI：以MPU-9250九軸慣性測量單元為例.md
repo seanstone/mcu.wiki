@@ -1,4 +1,4 @@
-MPU-9250是一九軸[慣性測量單元](https://zh.wikipedia.org/wiki/%E6%83%AF%E6%80%A7%E6%B5%8B%E9%87%8F%E5%8D%95%E5%85%83)([IMU, Inertial Measurement Unit](https://en.wikipedia.org/wiki/Inertial_measurement_unit))模組。九軸指的是三軸的陀螺儀，三個方向的加速度計，三個方向的磁力計，和來測量物體在三維空間中的角速度，加速度，以及磁場，並以此解算出物體的姿態。
+MPU-9250是一**九軸[慣性測量單元]**(https://zh.wikipedia.org/wiki/%E6%83%AF%E6%80%A7%E6%B5%8B%E9%87%8F%E5%8D%95%E5%85%83)([IMU, Inertial Measurement Unit](https://en.wikipedia.org/wiki/Inertial_measurement_unit))模組。九軸指的是**三軸的陀螺儀，三個方向的加速度計，和三個方向的磁力計**，來測量物體在三維空間中的角速度，加速度，以及磁場，並以此解算出物體的姿態。
 
 ## 資料收集
 
