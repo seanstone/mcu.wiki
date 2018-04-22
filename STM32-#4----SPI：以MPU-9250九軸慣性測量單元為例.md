@@ -81,3 +81,8 @@ SPI的傳輸有CPOL和CPHA兩設定參數控制取值的時間關係，總共有
 * main.c: 主程式
 * uart-printf.h/.c: 提供printf至USART的功能
 * mpu9250.h/.c： 透過SPI讀寫MPU9250
+
+#### `mpu9250.c`
+
+```C
+```
