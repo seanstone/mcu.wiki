@@ -120,3 +120,16 @@ void MPU9250_setup_SPI (void)
     spi_enable(SPI1);
 }
 ```
+
+#### `MPU9250_read()`
+
+```
+uint8_t MPU9250_read (uint8_t addr)
+{
+    gpio_clear(GPIOA, SPI1_CS);
+    spi_xfer(SPI1, 0x80 | addr);
+    uint8_t rval = spi_xfer(SPI1, 0x00);
+    gpio_set(GPIOA, SPI1_CS);
+    return rval;
+}
+```
