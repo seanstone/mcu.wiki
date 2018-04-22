@@ -80,9 +80,43 @@ SPI的傳輸有CPOL和CPHA兩設定參數控制取值的時間關係，總共有
 
 * main.c: 主程式
 * uart-printf.h/.c: 提供printf至USART的功能
-* mpu9250.h/.c： 透過SPI讀寫MPU9250
+* mpu9250.h/.c： 透過SPI讀寫MPU-9250
 
 #### `mpu9250.c`
 
+`MPU9250_setup_SPI`：設定STM32 SPI1符合MPU-9250的規範。
+
 ```C
+void MPU9250_setup_SPI (void)
+{
+    /* Enable SPI1 Periph and gpio clocks */
+    rcc_periph_clock_enable(RCC_GPIOA);
+    rcc_periph_clock_enable(RCC_SPI1);
+
+    /* Configure GPIOs: CS=PA4, SCK=PA5, MISO=PA6 and MOSI=PA7 */
+    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ, GPIO_CNF_OUTPUT_PUSHPULL, SPI1_CS);
+    gpio_set_mode(GPIOA, GPIO_MODE_OUTPUT_50_MHZ, GPIO_CNF_OUTPUT_ALTFN_PUSHPULL, SPI1_SCK | SPI1_MOSI );
+    gpio_set_mode(GPIOA, GPIO_MODE_INPUT, GPIO_CNF_INPUT_FLOAT, SPI1_MISO);
+
+    /* Reset SPI, SPI_CR1 register cleared, SPI is disabled */
+    spi_reset(SPI1);
+
+    /* Set up SPI in Master mode with:
+     * Clock baud rate: 1/64 of peripheral clock frequency
+     * Clock polarity: Idle low
+     * Clock phase: Data valid on 2nd clock pulse
+     * Data frame format: 8-bit
+     * Frame format: MSB First
+     */
+     spi_init_master(SPI1, SPI_CR1_BAUDRATE_FPCLK_DIV_128, SPI_CR1_CPOL_CLK_TO_0_WHEN_IDLE,
+                     SPI_CR1_CPHA_CLK_TRANSITION_1, SPI_CR1_DFF_8BIT, SPI_CR1_MSBFIRST);
+
+    /* Set NSS management to software */
+    spi_enable_software_slave_management(SPI1);
+    spi_set_nss_high(SPI1);
+    gpio_set(GPIOA, SPI1_CS);
+
+    /* Enable SPI1 */
+    spi_enable(SPI1);
+}
 ```
