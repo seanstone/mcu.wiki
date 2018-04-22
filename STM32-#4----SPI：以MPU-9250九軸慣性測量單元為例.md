@@ -123,6 +123,8 @@ void MPU9250_setup_SPI (void)
 
 #### `MPU9250_read()`
 
+參考[MPU-9250 Product Specification](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf) p.39 **"7.5 SPI Interface"**
+
 ```
 uint8_t MPU9250_read (uint8_t addr)
 {
@@ -132,4 +134,25 @@ uint8_t MPU9250_read (uint8_t addr)
     gpio_set(GPIOA, SPI1_CS);
     return rval;
 }
+```
+
+首先，將CS腳位拉到低電位，表示開始傳輸。
+```
+gpio_clear(GPIOA, SPI1_CS);
+```
+
+接著，傳輸要讀取的位置編號，並依照 p.39 **"7.5 SPI Interface"**
+ 將最高位元設為1 (`|0x80`)。
+```
+spi_xfer(SPI1, 0x80 | addr);
+```
+
+接著，再傳輸一位元組，讀取結果:
+```
+uint8_t rval = spi_xfer(SPI1, 0x00);
+```
+
+最後，將CS腳位拉到高電位，表示結束傳輸。
+```
+gpio_set(GPIOA, SPI1_CS);
 ```
