@@ -84,7 +84,7 @@ SPI的傳輸有CPOL和CPHA兩設定參數控制取值的時間關係，總共有
 
 #### `mpu9250.c`
 
-`MPU9250_setup_SPI`：設定STM32 SPI1符合MPU-9250的規範。此參考[MPU-9250 Product Specification](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf) p.16 **"3.6 SPI Timing Characterization"** 以及 p.39 **"7.5 SPI Interface"**。
+`MPU9250_setup_SPI()`：設定STM32 SPI1符合MPU-9250的規範。此參考[MPU-9250 Product Specification](https://www.invensense.com/wp-content/uploads/2015/02/PS-MPU-9250A-01-v1.1.pdf) p.16 **"3.6 SPI Timing Characterization"** 以及 p.39 **"7.5 SPI Interface"**。
 
 ```C
 void MPU9250_setup_SPI (void)
@@ -102,9 +102,9 @@ void MPU9250_setup_SPI (void)
     spi_reset(SPI1);
 
     /* Set up SPI in Master mode with:
-     * Clock baud rate: 1/64 of peripheral clock frequency
+     * Clock baud rate: 1/128 of peripheral clock frequency
      * Clock polarity: Idle low
-     * Clock phase: Data valid on 2nd clock pulse
+     * Clock phase: Data valid on 1st clock pulse
      * Data frame format: 8-bit
      * Frame format: MSB First
      */
