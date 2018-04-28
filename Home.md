@@ -28,10 +28,4 @@
     * [[STM32 #2 -- 用Semihosting方式輸出訊息]]
     * [[STM32 #3 -- 用UART方式輸出訊息]]
     * [[STM32 #4 -- SPI：以MPU-9250九軸慣性測量單元為例]]
-
-<!--
-    * [STM32 #5 -- ADC]
-    * [STM32 #6 -- Interrputs]
-
-* [[示波器的使用]]
--->
+    * [[STM32 #5 -- RF：以SX127x LoRa為例]]
