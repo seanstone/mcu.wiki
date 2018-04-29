@@ -1,7 +1,7 @@
 # References
 
 * [SX127x Datasheet](https://www.semtech.com/uploads/documents/DS_SX1276-7-8-9_W_APP_V5.pdf)
-* [LoRa Modulation Basics](https://www.semtech.com/uploads/documents/AN1200.19_SX127x_RefDesign_STD.pdf)
+* [LoRa Modulation Basics](https://www.semtech.com/uploads/documents/an1200.22.pdf)
 
 # Slides
 
