@@ -1,4 +1,9 @@
+## References
+
 * [SX127x Datasheet](https://cdn-shop.adafruit.com/product-files/3179/sx1276_77_78_79.pdf)
+
+## Slides
+
 ![](img/Slide1.png)
 ![](img/Slide2.png)
 ![](img/Slide3.png)
