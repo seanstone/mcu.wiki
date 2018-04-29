@@ -16,5 +16,5 @@
 ![](img/Slide9.png)
 ![](img/Slide10.png)
 
-#### STM32F103-Nucleo Pinouts
+## STM32F103-Nucleo Pinouts
 ![](http://666kb.com/i/cyfnl9cezh8k0buaz.gif)
