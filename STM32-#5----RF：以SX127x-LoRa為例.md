@@ -1,8 +1,9 @@
-## References
+# References
 
-* [SX127x Datasheet](https://cdn-shop.adafruit.com/product-files/3179/sx1276_77_78_79.pdf)
+* [SX127x Datasheet](https://www.semtech.com/uploads/documents/DS_SX1276-7-8-9_W_APP_V5.pdf)
+* [LoRa Modulation Basics](https://www.semtech.com/uploads/documents/AN1200.19_SX127x_RefDesign_STD.pdf)
 
-## Slides
+# Slides
 
 ![](img/Slide1.png)
 ![](img/Slide2.png)
